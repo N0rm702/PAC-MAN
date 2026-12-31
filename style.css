@@ -1,0 +1,242 @@
+:root {
+  --bg: #050508;
+  --bezel: #12121a;
+  --bezel-hi: #2a2a3b;
+  --bezel-lo: #020204;
+  --accent: #fefd05;
+  --cyan: #5ffdfc;
+  --pink: #f8aefd;
+  --red: #f30204;
+  --orange: #f8ab07;
+  --text: #f0f0f0;
+  --muted: #8a8aa8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 25%, #16162a 0%, #07070c 55%, #020204 100%);
+  color: var(--text);
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.cabinet-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.crt-bezel {
+  background: linear-gradient(180deg, #1d1d29 0%, #101018 100%);
+  border: 4px solid #000;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.65),
+    0 0 0 2px #2c2c40,
+    0 20px 55px rgba(0, 0, 0, 0.85),
+    0 0 40px rgba(33, 150, 255, 0.14);
+  padding: 12px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.screen-frame {
+  position: relative;
+  width: min(100%, 490px, calc((100vh - 104px) * 448 / 576));
+  aspect-ratio: 448 / 576;
+  background: #000;
+  border: 4px solid #000;
+  box-shadow:
+    0 0 0 2px #26263a,
+    inset 0 0 18px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: #000;
+}
+
+/* Authentic 90s CRT scanlines */
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.22) 2px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+  opacity: 0.72;
+  transition: opacity 0.15s steps(2);
+}
+
+.scanlines.off {
+  opacity: 0;
+}
+
+.crt-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.55);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(0, 0, 0, 0) 62%,
+    rgba(0, 0, 0, 0.28) 100%
+  );
+}
+
+.arcade-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.px-btn, .lvl-chip {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 9px;
+  line-height: 1;
+  padding: 7px 8px;
+  background: #0a0a12;
+  color: #dcdcf0;
+  border: 2px solid #3c3c58;
+  box-shadow:
+    inset 0 -2px 0 #000,
+    inset 0 2px 0 rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  image-rendering: pixelated;
+}
+
+.px-btn:hover, .lvl-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.px-btn:active, .lvl-chip:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.level-strip {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.lvl-chip {
+  min-width: 44px;
+  padding: 6px 8px;
+  color: #9e9ec0;
+}
+
+.lvl-chip[data-level="1"].active { border-color: #36b5ff; color: #36b5ff; background: #07192c; }
+.lvl-chip[data-level="2"].active { border-color: #5cff3b; color: #5cff3b; background: #0c2208; }
+.lvl-chip[data-level="3"].active { border-color: #ff3666; color: #ff3666; background: #260711; }
+.lvl-chip[data-level="4"].active { border-color: #ffbe26; color: #ffbe26; background: #271a05; }
+.lvl-chip[data-level="5"].active { border-color: #6be39b; color: #6be39b; background: #092215; }
+
+.key-hint {
+  font-size: 7px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.5;
+  letter-spacing: 0.4px;
+}
+
+/* Touch D-pad only shown on coarse pointer / small screens */
+.touch-dpad {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.dpad-mid {
+  display: flex;
+  gap: 6px;
+}
+
+.dpad-btn {
+  width: 54px;
+  height: 46px;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 13px;
+  color: var(--accent);
+  background: #141422;
+  border: 2px solid #444466;
+  box-shadow: inset 0 -3px 0 #07070c;
+  cursor: pointer;
+}
+
+.dpad-btn:active {
+  background: #272742;
+  transform: translateY(2px);
+}
+
+.dpad-center {
+  font-size: 9px;
+  color: #fff;
+  background: #3a0d12;
+  border-color: var(--red);
+}
+
+@media (pointer: coarse), (max-width: 600px) {
+  body {
+    padding: 6px;
+    align-items: flex-start;
+  }
+  .crt-bezel {
+    padding: 8px;
+  }
+  .screen-frame {
+    width: min(100%, 448px);
+  }
+  .touch-dpad {
+    display: flex;
+  }
+  .key-hint {
+    display: none;
+  }
+  .px-btn, .lvl-chip {
+    font-size: 8px;
+    padding: 6px 6px;
+  }
+}

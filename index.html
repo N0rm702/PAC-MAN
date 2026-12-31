@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>PAC-MAN // 90s ARCADE EDITION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=8" />
+</head>
+<body>
+  <div class="cabinet-wrap">
+    <div class="crt-bezel">
+      <div class="screen-frame" id="screenFrame">
+        <canvas id="gameCanvas" width="448" height="576"></canvas>
+        <div class="scanlines" id="scanlines"></div>
+        <div class="crt-vignette"></div>
+      </div>
+
+      <!-- Minimal cabinet footer -->
+      <div class="arcade-bar" id="arcadeBar">
+        <button class="px-btn" id="btnPause" title="Pause (P)">PAUSE</button>
+      </div>
+
+      <div class="key-hint">ARROWS/WASD MOVE &bull; ENTER SELECT &bull; P PAUSE</div>
+    </div>
+
+    <!-- Mobile / Touch D-pad -->
+    <div class="touch-dpad" id="touchDpad" aria-label="Touch Controls">
+      <button class="dpad-btn dpad-up" data-dir="up">&#9650;</button>
+      <div class="dpad-mid">
+        <button class="dpad-btn dpad-left" data-dir="left">&#9664;</button>
+        <button class="dpad-btn dpad-center" data-dir="start">GO</button>
+        <button class="dpad-btn dpad-right" data-dir="right">&#9654;</button>
+      </div>
+      <button class="dpad-btn dpad-down" data-dir="down">&#9660;</button>
+    </div>
+  </div>
+
+  <script src="js/font.js?v=8"></script>
+  <script src="js/sprites.js?v=8"></script>
+  <script src="js/avatars.js?v=8"></script>
+  <script src="js/audio.js?v=8"></script>
+  <script src="js/maze.js?v=8"></script>
+  <script src="js/game.js?v=8"></script>
+</body>
+</html>
